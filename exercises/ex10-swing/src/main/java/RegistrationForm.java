@@ -36,13 +36,20 @@ public class RegistrationForm {
   public static JPanel buildForm() {
     JPanel panel = new JPanel(new BorderLayout());
     JPanel fields = new JPanel(new GridLayout(2, 2, 5, 5));
+    JTextField firstNameField = new JTextField(12);
+    JTextField lastNameField = new JTextField(12);
     fields.add(new JLabel("First name:"));
-    fields.add(new JTextField(12));
+    fields.add(firstNameField);
     fields.add(new JLabel("Last name:"));
-    fields.add(new JTextField(12));
+    fields.add(lastNameField);
     JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
     buttons.add(new JButton("Submit"));
-    buttons.add(new JButton("Cancel"));
+    JButton cancel = new JButton("Cancel");
+    buttons.add(cancel);
+    cancel.addActionListener(event -> {
+      firstNameField.setText("");
+      lastNameField.setText("");
+    });
     panel.add(fields, BorderLayout.CENTER);
     panel.add(buttons, BorderLayout.SOUTH);
     return panel;
